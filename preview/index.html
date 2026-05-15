@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SpendWise MVP Review Preview</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07111f;
+        --panel: rgba(15, 23, 42, 0.82);
+        --panel-strong: rgba(15, 23, 42, 0.96);
+        --text: #ecfeff;
+        --muted: #9fb5c8;
+        --accent: #22c55e;
+        --accent-2: #38bdf8;
+        --danger: #fb7185;
+        --warning: #fbbf24;
+        --border: rgba(148, 163, 184, 0.22);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.24), transparent 32rem),
+          radial-gradient(circle at 85% 15%, rgba(34, 197, 94, 0.18), transparent 30rem),
+          linear-gradient(135deg, #020617 0%, var(--bg) 55%, #0f172a 100%);
+        color: var(--text);
+      }
+
+      main {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0 56px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+        gap: 24px;
+        align-items: stretch;
+        margin-bottom: 24px;
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        background: var(--panel);
+        box-shadow: 0 24px 80px rgba(2, 6, 23, 0.36);
+        backdrop-filter: blur(18px);
+      }
+
+      .hero-copy {
+        padding: 36px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border: 1px solid rgba(34, 197, 94, 0.28);
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.12);
+        color: #bbf7d0;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 22px 0 14px;
+        font-size: clamp(2.45rem, 6vw, 5.4rem);
+        line-height: 0.92;
+        letter-spacing: -0.08em;
+      }
+
+      .subtitle {
+        max-width: 760px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.08rem;
+        line-height: 1.7;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .pill {
+        border-radius: 999px;
+        padding: 12px 16px;
+        background: rgba(148, 163, 184, 0.12);
+        border: 1px solid var(--border);
+        color: #dbeafe;
+        font-size: 0.94rem;
+      }
+
+      .dashboard-card {
+        padding: 24px;
+        display: grid;
+        gap: 18px;
+      }
+
+      .phone-shell {
+        border-radius: 34px;
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.98));
+        padding: 18px;
+      }
+
+      .balance {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: flex-start;
+        padding: 20px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(56, 189, 248, 0.12));
+      }
+
+      .label {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .amount {
+        margin: 0;
+        font-size: 2.2rem;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+      }
+
+      .trend {
+        color: #bbf7d0;
+        font-weight: 800;
+      }
+
+      .bars {
+        display: grid;
+        gap: 12px;
+      }
+
+      .bar-row {
+        display: grid;
+        grid-template-columns: 82px 1fr 64px;
+        gap: 10px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .bar-track {
+        height: 11px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.16);
+      }
+
+      .bar-fill {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .section-card {
+        padding: 24px;
+      }
+
+      h2 {
+        margin: 0 0 14px;
+        font-size: 1.2rem;
+      }
+
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 12px;
+      }
+
+      li {
+        display: flex;
+        gap: 10px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      li::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        flex: 0 0 8px;
+        margin-top: 0.55em;
+        border-radius: 999px;
+        background: var(--accent-2);
+        box-shadow: 0 0 24px rgba(56, 189, 248, 0.9);
+      }
+
+      .process {
+        grid-column: 1 / -1;
+        padding: 24px;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(120px, 1fr));
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .step {
+        min-height: 128px;
+        padding: 16px;
+        border-radius: 20px;
+        background: rgba(2, 6, 23, 0.38);
+        border: 1px solid var(--border);
+      }
+
+      .step strong {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text);
+      }
+
+      .step span {
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.4;
+      }
+
+      .status {
+        display: inline-flex;
+        margin-bottom: 12px;
+        padding: 5px 9px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.16);
+        color: #bbf7d0;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .status.next {
+        background: rgba(251, 191, 36, 0.14);
+        color: #fde68a;
+      }
+
+      .status.later {
+        background: rgba(148, 163, 184, 0.13);
+        color: #cbd5e1;
+      }
+
+      code {
+        border-radius: 8px;
+        padding: 2px 6px;
+        background: rgba(148, 163, 184, 0.12);
+        color: #bfdbfe;
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-copy {
+          padding: 26px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="card hero-copy">
+          <div class="eyebrow">SpendWise MVP Preview</div>
+          <h1>Personal finance analytics, built process by process.</h1>
+          <p class="subtitle">
+            This review preview summarizes the current MVP foundation: a PostgreSQL/Prisma data model,
+            Express API shell, user-scoped finance entities, and a tested build plan for adding auth,
+            transactions, budgets, recurring payments, and analytics dashboards.
+          </p>
+          <div class="hero-actions" aria-label="Project status">
+            <span class="pill">Process 1 complete</span>
+            <span class="pill">Prisma schema ready</span>
+            <span class="pill">API shell ready</span>
+            <span class="pill">Tests passing</span>
+          </div>
+        </div>
+
+        <aside class="card dashboard-card" aria-label="Dashboard mock preview">
+          <div class="phone-shell">
+            <div class="balance">
+              <div>
+                <p class="label">Net balance</p>
+                <p class="amount">$8,420</p>
+              </div>
+              <div class="trend">+12.4%</div>
+            </div>
+            <div class="bars" style="margin-top: 20px">
+              <div class="bar-row">
+                <span>Housing</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 78%"></div></div>
+                <strong>$1,560</strong>
+              </div>
+              <div class="bar-row">
+                <span>Food</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 52%"></div></div>
+                <strong>$640</strong>
+              </div>
+              <div class="bar-row">
+                <span>Travel</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 34%"></div></div>
+                <strong>$420</strong>
+              </div>
+              <div class="bar-row">
+                <span>Savings</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 88%"></div></div>
+                <strong>$2,200</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="grid" aria-label="Architecture summary">
+        <article class="card section-card">
+          <h2>Current foundation</h2>
+          <ul>
+            <li>Node.js/TypeScript backend configuration.</li>
+            <li>Express app with health and analytics route registration.</li>
+            <li>Prisma datasource configured for PostgreSQL.</li>
+            <li>Dependency-free Node test suite for foundation validation.</li>
+          </ul>
+        </article>
+
+        <article class="card section-card">
+          <h2>Database coverage</h2>
+          <ul>
+            <li>Users, auth accounts, sessions, and preferences.</li>
+            <li>Accounts, categories, transactions, tags, and attachments.</li>
+            <li>Budgets, recurring rules, notifications, reports, exports, and AI insights.</li>
+            <li>Indexes for dashboard, filtering, trend, budget, and recurrence queries.</li>
+          </ul>
+        </article>
+
+        <article class="card section-card">
+          <h2>How to review</h2>
+          <ul>
+            <li>Run <code>npm test</code> to validate the foundation.</li>
+            <li>Run <code>npm run preview</code> to open this page locally.</li>
+            <li>Review <code>docs/mvp-process.md</code> before starting the next process.</li>
+            <li>Next implementation target: authentication and user preferences.</li>
+          </ul>
+        </article>
+
+        <article class="card process">
+          <h2>Small-process delivery roadmap</h2>
+          <div class="steps">
+            <div class="step"><span class="status">Done</span><strong>1. Foundation</strong><span>Project config, API shell, Prisma schema, and tests.</span></div>
+            <div class="step"><span class="status next">Next</span><strong>2. Auth</strong><span>Register, login, protected routes, and preferences.</span></div>
+            <div class="step"><span class="status later">Later</span><strong>3. Finance CRUD</strong><span>Accounts, categories, transactions, and balances.</span></div>
+            <div class="step"><span class="status later">Later</span><strong>4. Budgets</strong><span>Monthly budgets and recurring payment scheduling.</span></div>
+            <div class="step"><span class="status later">Later</span><strong>5. Analytics</strong><span>Summary, trends, categories, and utilization APIs.</span></div>
+            <div class="step"><span class="status later">Later</span><strong>6. Frontend</strong><span>Next.js dashboard, filters, charts, and responsive UI.</span></div>
+            <div class="step"><span class="status later">Later</span><strong>7. Reports</strong><span>Exports, monthly reports, and budget notifications.</span></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
